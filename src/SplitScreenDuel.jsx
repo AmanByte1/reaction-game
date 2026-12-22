@@ -1,3 +1,4 @@
+import './ModernPlay.css';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {GameLogo,getGameLogoStyle,getGameName} from './ArcadeGame';
 export default function SplitScreenDuel({game,onBack}){

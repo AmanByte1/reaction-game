@@ -1,6 +1,7 @@
+import './ModernPlay.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import './Controls.css';
 import {
-  detectMobile,
   formatLeaderboardDate,
   getColorForTime,
   getGameAreaClassName,
@@ -16,81 +17,11 @@ function stopPropagation(e) {
   e.stopPropagation();
 }
 
-function RetryButton({ isMobile, onRetry, children }) {
-  const touchStarted = useRef(false);
-  const touchTimer = useRef(null);
-
-  const handleClick = () => onRetry();
-
-  const handleTouchStart = (e) => {
-    e.stopPropagation();
-    e.preventDefault();
-    touchStarted.current = true;
-    e.currentTarget.style.opacity = '0.8';
-
-    touchTimer.current = setTimeout(() => {
-      if (touchStarted.current) {
-        onRetry();
-        touchStarted.current = false;
-      }
-    }, 500);
-  };
-
-  const handleTouchEnd = (e) => {
-    e.stopPropagation();
-    e.preventDefault();
-    e.currentTarget.style.opacity = '1';
-
-    if (touchTimer.current) clearTimeout(touchTimer.current);
-    if (touchStarted.current) {
-      onRetry();
-      touchStarted.current = false;
-    }
-  };
-
-  const handleTouchCancel = (e) => {
-    e.currentTarget.style.opacity = '1';
-    touchStarted.current = false;
-    if (touchTimer.current) clearTimeout(touchTimer.current);
-  };
-
-  if (isMobile) {
-    return (
-      <button
-        type="button"
-        className="retry-btn"
-        onClick={handleClick}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        onTouchCancel={handleTouchCancel}
-      >
-        {children}
-      </button>
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      className="retry-btn"
-      onClick={handleClick}
-      onTouchStart={(e) => {
-        e.stopPropagation();
-        e.preventDefault();
-      }}
-      onTouchEnd={(e) => {
-        e.stopPropagation();
-        e.preventDefault();
-        onRetry();
-      }}
-    >
-      {children}
-    </button>
-  );
+function RetryButton({ onRetry, children }) {
+  return <button type="button" className="retry-btn" onClick={e=>{e.stopPropagation();onRetry()}}>{children}</button>;
 }
 
 export default function ReactionGame({ onBack }) {
-  const isMobile = useRef(detectMobile()).current;
   const timeoutRef = useRef(null);
   const startTimeRef = useRef(null);
   const resetTimerRef = useRef(null);
@@ -114,29 +45,36 @@ export default function ReactionGame({ onBack }) {
     }
   }, []);
 
-  const startGame = useCallback(() => {
+  const startGame = useCallback((mode = currentMode) => {
+    if(resetTimerRef.current)clearTimeout(resetTimerRef.current);
+    clearGameTimeout();
+    gameStateRef.current='waiting';
     setGameState('waiting');
     playSound('start', soundEnabled);
 
-    const minDelay = currentMode === 'pro' ? 1000 : 2000;
-    const maxDelay = currentMode === 'pro' ? 3000 : 5000;
+    const minDelay = mode === 'pro' ? 1000 : 2000;
+    const maxDelay = mode === 'pro' ? 3000 : 5000;
     const delay = Math.random() * (maxDelay - minDelay) + minDelay;
 
     timeoutRef.current = setTimeout(() => {
-      setGameState('ready');
+      if(gameStateRef.current!=='waiting')return;
       startTimeRef.current = Date.now();
+      gameStateRef.current='ready';
+      setGameState('ready');
       playSound('go', soundEnabled);
     }, delay);
-  }, [currentMode, soundEnabled]);
+  }, [currentMode, soundEnabled,clearGameTimeout]);
 
   const tooEarly = useCallback(() => {
     clearGameTimeout();
+    gameStateRef.current='tooEarly';
     setGameState('tooEarly');
     playSound('fail', soundEnabled);
   }, [clearGameTimeout, soundEnabled]);
 
   const recordTime = useCallback(() => {
     const reactionTime = Date.now() - startTimeRef.current;
+    gameStateRef.current='result';
     setGameState('result');
     setResultTime(`${reactionTime}ms`);
     setResultMessage(getMessage(reactionTime));
@@ -167,6 +105,7 @@ export default function ReactionGame({ onBack }) {
     if (resetTimerRef.current) {
       clearTimeout(resetTimerRef.current);
     }
+    gameStateRef.current='idle';
     setGameState('idle');
 
     resetTimerRef.current = setTimeout(() => {
@@ -200,10 +139,11 @@ export default function ReactionGame({ onBack }) {
       if (resetTimerRef.current) {
         clearTimeout(resetTimerRef.current);
       }
-      setGameState('idle');
+      gameStateRef.current='idle';
+    setGameState('idle');
       resetTimerRef.current = setTimeout(() => {
         if (gameStateRef.current === 'idle') {
-          startGame();
+          startGame(mode);
         }
       }, 300);
     },
@@ -217,14 +157,14 @@ export default function ReactionGame({ onBack }) {
     resetGame();
   }, [resetGame]);
 
-  const handleGameAreaTouchStart = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    handleGameClick();
+  const handleGameAreaPointer = (e) => {
+    if(e.button!==0||!e.isPrimary||e.target.closest('button,input,a'))return;
+    e.preventDefault();e.currentTarget.focus({preventScroll:true});handleGameClick();
   };
-
-  const handleGameAreaTouchEnd = (e) => {
-    e.preventDefault();
+  const handleGameAreaKey = e => {
+    if(e.target===e.currentTarget&&!e.repeat&&['Enter',' '].includes(e.key)){
+      e.preventDefault();handleGameClick();
+    }
   };
 
   useEffect(() => {
@@ -288,9 +228,12 @@ export default function ReactionGame({ onBack }) {
           className={getGameAreaClassName(gameState)}
           id="gameArea"
           data-state={gameState}
-          onClick={handleGameClick}
-          onTouchStart={handleGameAreaTouchStart}
-          onTouchEnd={handleGameAreaTouchEnd}
+          role="region"
+          aria-label="Reaction test play area. Tap, click, or press Space or Enter when green."
+          tabIndex={0}
+          onPointerDown={handleGameAreaPointer}
+          onKeyDown={handleGameAreaKey}
+          onClick={e=>{if(e.detail===0&&!e.target.closest('button,input,a'))handleGameClick()}}
           onContextMenu={(e) => e.preventDefault()}
         >
           <div className="game-content">
@@ -300,7 +243,7 @@ export default function ReactionGame({ onBack }) {
             >
               <span className="reaction-signal" aria-hidden="true"><i className={gameState==="waiting"?"bi bi-hourglass-split":"bi bi-lightning-charge-fill"} /></span>
               <h2 id="waitingMessage">{gameState==="idle"?"Start your reaction test":"Wait for green..."}</h2>
-              <p>{gameState==="idle"?"Click or tap to start":"Do not touch yet."}</p>
+              <p>{gameState==="idle"?"Tap, click or press Space to start":"Do not touch yet."}</p>
             </div>
 
             <div
@@ -309,7 +252,7 @@ export default function ReactionGame({ onBack }) {
             >
               <span className="reaction-signal" aria-hidden="true"><i className="bi bi-lightning-charge-fill" /></span>
               <h2><span className="status-mark" aria-hidden="true">GO</span> GO!</h2>
-              <p>Click as fast as you can!</p>
+              <p>Tap, click or press Space now!</p>
             </div>
 
             <div
@@ -319,7 +262,7 @@ export default function ReactionGame({ onBack }) {
               <span className="reaction-signal" aria-hidden="true"><i className="bi bi-exclamation-lg" /></span>
               <h2><span className="status-mark status-error" aria-hidden="true">!</span> Too Early!</h2>
               <p>Wait for green next time</p>
-              <RetryButton isMobile={isMobile} onRetry={resetGame}>
+              <RetryButton onRetry={resetGame}>
                 Try Again
               </RetryButton>
             </div>
@@ -339,7 +282,7 @@ export default function ReactionGame({ onBack }) {
               >
                 {resultMessage}
               </div>
-              <RetryButton isMobile={isMobile} onRetry={resetGame}>
+              <RetryButton onRetry={resetGame}>
                 Play Again
               </RetryButton>
             </div>

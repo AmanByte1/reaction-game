@@ -174,3 +174,9 @@ html body .split-duel .split-go .split-center-line span{background:#397b27;color
  html body .unique-game.arcade-game .unique-control{min-height:50px}
  html body .unique-game.arcade-game .unique-result{padding:1rem .5rem;min-height:340px}
 }
+/* Shared mark styling: no bevels/retro badge chrome on play pages. */
+html body .unique-game.arcade-game .unique-title .arcade-logo,html body .split-duel .arcade-logo{background:var(--modern-tint,#eeebff);color:var(--modern-color,#6253f6);border:1px solid #ffffff80;border-radius:12px;transform:none;box-shadow:none;display:grid;place-items:center;text-shadow:none;font-size:1.25rem}
+html body .unique-game.arcade-game .unique-title .arcade-logo::before,html body .split-duel .arcade-logo::before{display:none}
+html body .unique-game.arcade-game .modern-end .game-play-emblem{display:grid;place-items:center;width:80px;height:80px;font-size:2rem;background:var(--modern-tint);color:var(--modern-color,#6253f6);box-shadow:none;border:0;transform:none;margin:0 auto}
+html body .unique-game.arcade-game .modern-end .game-play-emblem i,html body .unique-game.arcade-game .unique-title .arcade-logo i{position:static;font-size:inherit;line-height:1;transform:none;text-shadow:none;color:inherit}
+html body .unique-game.arcade-game .modern-end .game-play-emblem .logo-fallback,html body .unique-game.arcade-game .unique-title .arcade-logo .logo-fallback{display:none}

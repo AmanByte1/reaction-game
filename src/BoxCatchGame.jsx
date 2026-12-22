@@ -165,7 +165,7 @@ export default function BoxCatchGame({ onBack }) {
       )}
       
       <header>
-        <h1><span className="brand-logo" aria-hidden="true">BC</span> Box Catch</h1>
+        <h1><span className="core-game-mark box-mark" aria-hidden="true"><i className="bi bi-box-seam-fill"/></span> Box Catch</h1>
       </header>
 
       <div
@@ -176,7 +176,7 @@ export default function BoxCatchGame({ onBack }) {
           <button
             type="button"
             className="catch-box"
-            style={{ top: `${boxPos.top}%`, left: `${boxPos.left}%` }}
+            style={{ top: `${boxPos.top}%`, left: `${boxPos.left}%`, width: `${BOX_SIZE}%`, height: `${BOX_SIZE}%` }}
             onPointerDown={handleBoxHit}
             aria-label="Catch the box"
           />
@@ -185,7 +185,7 @@ export default function BoxCatchGame({ onBack }) {
         <div className="game-content">
           {gameState === 'idle' && (
             <div className="screen active">
-              <h2><span className="brand-logo" aria-hidden="true">BC</span> Box Catch</h2>
+              <h2><span className="core-game-mark box-mark" aria-hidden="true"><i className="bi bi-box-seam-fill"/></span> Box Catch</h2>
               <p>Click the box before it jumps away!</p>
               
               <div className="timer-setup">

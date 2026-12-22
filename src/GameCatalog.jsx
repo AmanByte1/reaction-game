@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { GAMES_LIBRARY, GAME_CATEGORIES, getGamesByCategory } from './gamesLibrary';
 import { GameLogo, getGameLogoStyle, getGameName } from './ArcadeGame';
 
@@ -6,6 +6,7 @@ const FAVORITES = 'reaction-arcade:favorites:v1';
 const RECENT = 'reaction-arcade:recent:v1';
 const allIds = new Set(GAMES_LIBRARY.map(g => g.id));
 const find = id => GAMES_LIBRARY.find(g => g.id === id);
+const categoryIcons = {all:'bi-grid-fill',Reaction:'bi-lightning-charge-fill',Action:'bi-rocket-takeoff-fill',Puzzle:'bi-puzzle-fill',Arcade:'bi-joystick',Sports:'bi-dribbble',Brain:'bi-lightbulb-fill',Music:'bi-music-note-beamed',Multiplayer:'bi-people-fill'};
 function readList(key) {
   try {
     const value = JSON.parse(localStorage.getItem(key) || '[]');
@@ -13,153 +14,152 @@ function readList(key) {
   } catch { return []; }
 }
 function writeList(key, list) {
-  try { localStorage.setItem(key, JSON.stringify(list)); } catch { /* Continue playing if storage is unavailable. */ }
+  try { localStorage.setItem(key, JSON.stringify(list)); } catch { /* Storage can be unavailable; the arcade still works. */ }
+}
+function Icon({name, ...props}) {
+  return <i className={`bi ${name}`} aria-hidden="true" {...props}/>;
+}
+function Art({game, compact=false}) {
+  return <span className={`v3-art ${compact?'v3-art-compact':''}`} data-category={game.category.toLowerCase()} style={getGameLogoStyle(game)} aria-hidden="true">
+    <span className="v3-art-grid"/>
+    <span className="v3-art-orbit"/>
+    <span className="v3-art-deco v3-art-deco-a"/>
+    <span className="v3-art-deco v3-art-deco-b"/>
+    <GameLogo game={game} className="v3-game-symbol" style={getGameLogoStyle(game)}/>
+    {!compact && <span className="v3-art-number">{game.category.slice(0,3).toUpperCase()}<span>+</span></span>}
+  </span>;
+}
+function HeroArt() {
+  return <svg className="v3-hero-art" viewBox="0 0 420 290" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="v3a" x1="46" y1="27" x2="359" y2="263" gradientUnits="userSpaceOnUse"><stop stopColor="#f4ffb3"/><stop offset="1" stopColor="#bbf454"/></linearGradient>
+      <linearGradient id="v3b" x1="80" y1="280" x2="289" y2="69" gradientUnits="userSpaceOnUse"><stop stopColor="#1c1b6e"/><stop offset="1" stopColor="#5d52ff"/></linearGradient>
+      <pattern id="v3mesh" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M0 19L19 0" stroke="#fff" strokeOpacity=".08"/></pattern>
+    </defs>
+    <circle cx="236" cy="144" r="123" stroke="#b6a9ff" strokeOpacity=".5" strokeWidth="1.4" strokeDasharray="3 8"/>
+    <circle cx="236" cy="144" r="98" stroke="#d2caff" strokeOpacity=".4"/>
+    <ellipse cx="234" cy="251" rx="132" ry="15" fill="#1c177b" fillOpacity=".45"/>
+    <path d="M89 63L321 22 374 81 133 127Z" fill="#2d2795" stroke="#afa7ff" strokeOpacity=".6"/>
+    <path d="M89 63L321 22 374 81 133 127Z" fill="url(#v3mesh)"/>
+    <rect x="109" y="52" width="230" height="169" rx="26" transform="rotate(-9 109 52)" fill="url(#v3b)" stroke="#a8a1ff" strokeWidth="2"/>
+    <rect x="128" y="67" width="188" height="126" rx="15" transform="rotate(-9 128 67)" fill="#17154c"/>
+    <path d="M191 128H212L226 92 246 153 261 126H283" stroke="#c8fc73" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" transform="rotate(-9 237 123)"/>
+    <circle cx="221" cy="199" r="4" fill="#cbc4ff"/><circle cx="234" cy="197" r="4" fill="#cbc4ff"/><circle cx="247" cy="195" r="4" fill="#cbc4ff"/>
+    <g transform="rotate(14 306 171)"><rect x="253" y="118" width="111" height="111" rx="22" fill="#211b76"/><rect x="249" y="108" width="111" height="111" rx="22" fill="url(#v3a)" stroke="#163806" strokeWidth="2"/><path d="M309 122L275 170H302L286 204 334 151H305Z" fill="#26390b"/></g>
+    <g transform="rotate(-14 130 203)"><rect x="77" y="159" width="94" height="95" rx="24" fill="#27247d"/><rect x="73" y="150" width="94" height="95" rx="24" fill="#ff7fb7" stroke="#36132e" strokeWidth="2"/><circle cx="120" cy="197" r="29" stroke="#421632" strokeWidth="7"/><circle cx="120" cy="197" r="14" stroke="#421632" strokeWidth="6"/><circle cx="120" cy="197" r="4" fill="#421632"/></g>
+    <path d="M59 93v27M45 106h28M360 36v24M348 48h24M353 242v20M343 252h21" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".75"/>
+    <circle cx="68" cy="60" r="5" fill="#f2ff9b"/><circle cx="389" cy="139" r="4" fill="#ff8dc3"/>
+  </svg>;
 }
 
-export default function GameCatalog({ onGameSelect, category, onCategoryChange, onPageNavigate }) {
-  const [query, setQuery] = useState('');
-  const [shelf, setShelf] = useState('all');
-  const [favorites, setFavorites] = useState(() => readList(FAVORITES));
-  const [recent, setRecent] = useState(() => readList(RECENT));
-  const selectedCategory = category || 'all';
-  const games = shelf === 'favorites' ? favorites.map(find) : shelf === 'recent' ? recent.map(find) : getGamesByCategory(selectedCategory);
-  const q = query.trim().toLowerCase();
-  const filtered = games.filter(g => [getGameName(g), g.label, g.category, g.description, g.id].some(s => s.toLowerCase().includes(q)));
-  const featured = find('reaction');
-  const continueGame = recent[0] ? find(recent[0]) : find('boxcatch');
-  const date = new Date();
-  const daily = GAMES_LIBRARY[Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000) % GAMES_LIBRARY.length];
-  const title = shelf === 'favorites' ? 'Favorites' : shelf === 'recent' ? 'Recently played' : selectedCategory === 'all' ? 'Explore all games' : selectedCategory + ' games';
+export default function GameCatalog({onGameSelect, category, onCategoryChange, onPageNavigate}) {
+  const [query,setQuery] = useState('');
+  const [shelf,setShelf] = useState('all');
+  const [sort,setSort] = useState('featured');
+  const [favorites,setFavorites] = useState(() => readList(FAVORITES));
+  const [recent,setRecent] = useState(() => readList(RECENT));
+  const searchRef = useRef(null);
+  const selectedCategory=category||'all';
+  const q=query.trim().toLowerCase();
+  const games=useMemo(()=>shelf==='favorites'?favorites.map(find):shelf==='recent'?recent.map(find):getGamesByCategory(selectedCategory),[shelf,selectedCategory,favorites,recent]);
+  const filtered=useMemo(()=>{
+    const result=games.filter(g=>g && [getGameName(g),g.label,g.category,g.description,g.id].some(s=>String(s).toLowerCase().includes(q)));
+    return sort==='name' ? [...result].sort((a,b)=>getGameName(a).localeCompare(getGameName(b))) : result;
+  },[games,q,sort]);
+  const featured=find('reaction')||GAMES_LIBRARY[0];
+  const continueGame=find(recent[0])||find('boxcatch')||GAMES_LIBRARY[1];
+  const now=new Date();
+  const daily=GAMES_LIBRARY[Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000)%GAMES_LIBRARY.length];
+  const title=shelf==='favorites'?'Your favorites':shelf==='recent'?'Recently played':selectedCategory==='all'?'All games':selectedCategory+' games';
+  const isHome=shelf==='all'&&selectedCategory==='all'&&!q;
 
-  useEffect(() => { writeList(FAVORITES, favorites); }, [favorites]);
-  useEffect(() => { writeList(RECENT, recent); }, [recent]);
+  useEffect(()=>{writeList(FAVORITES,favorites)},[favorites]);
+  useEffect(()=>{writeList(RECENT,recent)},[recent]);
+  useEffect(()=>{
+    function shortcuts(event){
+      if(event.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(event.target?.tagName)&&!event.altKey&&!event.metaKey&&!event.ctrlKey){
+        event.preventDefault();searchRef.current?.focus();
+      }else if(event.key==='Escape'&&document.activeElement===searchRef.current){setQuery('');searchRef.current?.blur();}
+    }
+    window.addEventListener('keydown',shortcuts);return()=>window.removeEventListener('keydown',shortcuts);
+  },[]);
 
   function play(id) {
-    const next = [id, ...recent.filter(g => g !== id)].slice(0, 12);
-    setRecent(next);
-    writeList(RECENT, next);
-    onGameSelect(id);
+    const next=[id,...recent.filter(g=>g!==id)].slice(0,12);
+    setRecent(next);writeList(RECENT,next);onGameSelect(id);
   }
-  function toggleFavorite(id) {
-    const next = favorites.includes(id) ? favorites.filter(g => g !== id) : [...favorites, id];
-    setFavorites(next);
-    writeList(FAVORITES, next);
+  function toggleFavorite(id){
+    const next=favorites.includes(id)?favorites.filter(g=>g!==id):[...favorites,id];
+    setFavorites(next);writeList(FAVORITES,next);
   }
-  function chooseCategory(id) {
-    setShelf('all'); onCategoryChange(id === 'all' ? null : id); setQuery('');
-  }
-  function chooseShelf(id) {
-    setShelf(id); onCategoryChange(null); setQuery('');
-  }
-  function surprise() {
-    const pool = filtered.length ? filtered : GAMES_LIBRARY;
-    play(pool[Math.floor(Math.random() * pool.length)].id);
-  }
-  return (
-    <div className="game-catalog arcade-refresh">
-      <header className="catalog-header">
-        <div className="header-top">
-          <h1><span className="brand-logo" aria-hidden="true">RA</span> Reaction Arcade</h1>
-          <p className="subtitle">{GAMES_LIBRARY.length} free browser games · No download needed</p>
-        </div>
-        <div className="arcade-header-actions">
-          <label className="arcade-search">
-            <i className="bi bi-search" aria-hidden="true" />
-            <input type="search" aria-label="Search games" placeholder="Find a game…" value={query} onChange={e => setQuery(e.target.value)} />
-          </label>
-          <button className="arcade-surprise" onClick={surprise} title="Play a random game"><i className="bi bi-shuffle" aria-hidden="true" /> <span>Surprise me</span></button>
-        </div>
-      </header>
+  function chooseCategory(id){setShelf('all');onCategoryChange(id==='all'?null:id);setQuery('');setSort('featured')}
+  function chooseShelf(id){setShelf(id);onCategoryChange(null);setQuery('');setSort('featured')}
+  function surprise(){const pool=filtered.length?filtered:GAMES_LIBRARY;play(pool[Math.floor(Math.random()*pool.length)].id)}
 
-      {!q && shelf === 'all' && selectedCategory === 'all' && (
-        <section className="arcade-feature-zone" aria-label="Featured games">
-          <article className="arcade-feature-main">
-            <div className="arcade-feature-copy">
-              <span className="arcade-overline"><span className="arcade-dot" /> THE CLASSIC REFLEX CHALLENGE</span>
-              <h2>Ready.<br />Set. <em>React.</em></h2>
-              <p>Wait for green, tap as fast as you can and beat your best reaction time.</p>
-              <button className="arcade-primary" onClick={() => play(featured.id)}><i className="bi bi-play-fill" aria-hidden="true" /> Play Reaction Battle</button>
-            </div>
-            <div className="arcade-hero-art" aria-hidden="true">
-              <div className="arcade-ring ring-one"/><div className="arcade-ring ring-two"/>
-              <div className="arcade-pulse"><i className="bi bi-lightning-charge-fill"/></div>
-              <span>REFLEX TEST</span><strong>GO!</strong><small>EVERY MILLISECOND COUNTS</small>
-            </div>
+  return <div className="game-catalog arcade-v3">
+    <header className="v3-topbar">
+      <button className="v3-brand" aria-label="Reaction Arcade home" onClick={()=>chooseCategory('all')}>
+        <span className="v3-brand-icon"><Icon name="bi-lightning-charge-fill"/></span>
+        <span>reaction<span>arcade<span className="v3-brand-period">.</span></span><small>THE BROWSER PLAYGROUND</small></span>
+      </button>
+      <label className="v3-search"><Icon name="bi-search"/><input ref={searchRef} type="search" aria-label="Search games" placeholder="Find your next game" value={query} onChange={e=>setQuery(e.target.value)}/>{query?<button type="button" aria-label="Clear search" onClick={()=>setQuery('')}><Icon name="bi-x-lg"/></button>:<kbd aria-hidden="true">/</kbd>}</label>
+      <button type="button" className="v3-surprise" onClick={surprise}><Icon name="bi-shuffle"/> <span>Surprise me</span></button>
+    </header>
+    <div className="v3-shell">
+      <aside className="v3-sidebar">
+        <nav aria-label="Your library">
+          <h2>PLAY</h2>
+          <button className={`v3-nav ${isHome?'selected':''}`} aria-pressed={isHome} onClick={()=>chooseCategory('all')}><Icon name="bi-house-door-fill"/><span>Discover</span></button>
+          <button className={`v3-nav ${shelf==='favorites'?'selected':''}`} aria-pressed={shelf==='favorites'} onClick={()=>chooseShelf('favorites')}><Icon name="bi-star-fill"/><span>Favorites</span><small>{favorites.length}</small></button>
+          <button className={`v3-nav ${shelf==='recent'?'selected':''}`} aria-pressed={shelf==='recent'} onClick={()=>chooseShelf('recent')}><Icon name="bi-clock-history"/><span>Recent</span><small>{recent.length}</small></button>
+        </nav>
+        <nav aria-label="Game categories" className="v3-category-nav">
+          <h2>CATEGORIES</h2>
+          {GAME_CATEGORIES.filter(c=>c.id!=='all').map(cat=><button key={cat.id} className={`v3-nav ${shelf==='all'&&selectedCategory===cat.id?'selected':''}`} aria-pressed={shelf==='all'&&selectedCategory===cat.id} onClick={()=>chooseCategory(cat.id)}><Icon name={categoryIcons[cat.id]||'bi-controller'}/><span>{cat.label}</span><small>{cat.count}</small></button>)}
+        </nav>
+        <div className="v3-sidebar-note"><Icon name="bi-controller"/><strong>{GAMES_LIBRARY.length} ways to play.</strong><p>Free browser games. No account needed.</p></div>
+      </aside>
+      <main className="v3-main" id="game-list">
+        {isHome&&<section className="v3-hero-row" aria-label="Featured games">
+          <article className="v3-hero">
+            <div className="v3-hero-copy"><span className="v3-eyebrow"><span/> FEATURED • ORIGINAL</span><h1>Small games.<br/><em>Big reflexes.</em></h1><p>Test your speed, challenge your brain and beat your personal best. Every millisecond counts.</p><button className="v3-hero-button" onClick={()=>play(featured.id)}><Icon name="bi-play-fill"/> Play Reaction Battle <Icon name="bi-arrow-up-right" className="bi bi-arrow-up-right"/></button></div>
+            <HeroArt/>
+            <div className="v3-hero-index">001 / PLAY</div>
           </article>
-          <div className="arcade-feature-side">
-            {[{game: continueGame, label: recent.length ? 'CONTINUE PLAYING' : 'QUICK PLAY'}, {game:daily,label:'DAILY PICK'}].map(({game,label}) => (
-              <button key={label} className="arcade-feature-mini" onClick={() => play(game.id)}>
-                <GameLogo game={game} className="game-logo" style={getGameLogoStyle(game)}/>
-                <span><small>{label}</small><strong>{getGameName(game)}</strong><span>{game.description}</span></span>
-                <i className="bi bi-arrow-right" aria-hidden="true"/>
-              </button>
-            ))}
+          <div className="v3-side-features">
+            <button className="v3-spotlight v3-daily" onClick={()=>play(daily.id)}>
+              <span className="v3-spotlight-copy"><span className="v3-spotlight-label"><Icon name="bi-calendar-event"/> DAILY PICK</span><strong>{getGameName(daily)}</strong><small>{daily.description}</small><span className="v3-spotlight-play">Play now <Icon name="bi-arrow-right"/></span></span><Art game={daily} compact/>
+            </button>
+            <button className="v3-spotlight v3-continue" onClick={()=>play(continueGame.id)}>
+              <span className="v3-spotlight-copy"><span className="v3-spotlight-label"><Icon name={recent.length?'bi-clock-history':'bi-play-circle'}/> {recent.length?'PICK UP & PLAY':'QUICK PLAY'}</span><strong>{getGameName(continueGame)}</strong><small>{continueGame.description}</small><span className="v3-spotlight-play">Jump in <Icon name="bi-arrow-right"/></span></span><Art game={continueGame} compact/>
+            </button>
+          </div>
+        </section>}
+        <section className="v3-library" aria-label="Game library">
+          <div className="v3-library-heading">
+            <div><span className="v3-section-label">{q?'SEARCH RESULTS':'THE COLLECTION'}</span><h2>{title}<span>.</span></h2><p aria-live="polite">{filtered.length} game{filtered.length!==1?'s':''}{q?' matching your search':' to discover'}{selectedCategory!=='all'&&shelf==='all'?' in '+selectedCategory:''}</p></div>
+            <label className="v3-sort"><span>Sort</span><select aria-label="Sort games" value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">{shelf==='recent'?'Most recent':'Featured'}</option><option value="name">Name A–Z</option></select></label>
+          </div>
+          <div className="v3-grid">
+            {filtered.length?filtered.map(game=>{
+              const saved=favorites.includes(game.id);
+              return <article key={game.id} className="v3-card">
+                <button className="v3-card-play" aria-label={`Play ${getGameName(game)}`} onClick={()=>play(game.id)}>
+                  <Art game={game}/>
+                  <span className="v3-card-info"><span className="v3-card-category"><Icon name={categoryIcons[game.category]||'bi-controller'}/>{game.category}</span><strong>{getGameName(game)}</strong><small>{game.description}</small></span>
+                  <span className="v3-card-bottom"><span>Play now</span><Icon name="bi-arrow-up-right"/></span>
+                </button>
+                <button className={`v3-save ${saved?'saved':''}`} aria-pressed={saved} aria-label={`${saved?'Remove':'Save'} ${getGameName(game)} ${saved?'from':'to'} favorites`} onClick={()=>toggleFavorite(game.id)}><Icon name={saved?'bi-star-fill':'bi-star'}/></button>
+              </article>
+            }):<div className="v3-empty"><Icon name={q?'bi-search':shelf==='favorites'?'bi-star':'bi-clock-history'}/><h3>{q?'Nothing matched that search.':shelf==='favorites'?'Save games you love.':'Your next adventure awaits.'}</h3><p>{q?'Try another keyword or discover the full collection.':'Play and explore the arcade to build your personal collection.'}</p><button className="v3-surprise" onClick={()=>chooseCategory('all')}>Browse all games</button></div>}
           </div>
         </section>
-      )}
-
-      <div className="catalog-container">
-        <aside className="categories-sidebar">
-          <h3>YOUR LIBRARY</h3>
-          <div className="category-list arcade-personal">
-            <button className={`category-btn ${shelf === 'favorites' ? 'active' : ''}`} aria-pressed={shelf === 'favorites'} onClick={() => chooseShelf('favorites')}><i className="bi bi-star" aria-hidden="true" /> Favorites <span className="cat-count">{favorites.length}</span></button>
-            <button className={`category-btn ${shelf === 'recent' ? 'active' : ''}`} aria-pressed={shelf === 'recent'} onClick={() => chooseShelf('recent')}><i className="bi bi-clock-history" aria-hidden="true" /> Recent <span className="cat-count">{recent.length}</span></button>
-          </div>
-          <h3>DISCOVER</h3>
-          <div className="category-list">
-            {GAME_CATEGORIES.map(cat => (
-              <button key={cat.id} className={`category-btn ${shelf === 'all' && selectedCategory === cat.id ? 'active' : ''}`} aria-pressed={shelf === 'all' && selectedCategory === cat.id} onClick={() => chooseCategory(cat.id)}>
-                <span className="cat-label">{cat.label}</span><span className="cat-count">{cat.count}</span>
-              </button>
-            ))}
-          </div>
-        </aside>
-
-        <main className="games-main">
-          <div className="catalog-header-secondary">
-            <div><h2>{title}</h2><p className="game-count" aria-live="polite">{filtered.length} game{filtered.length !== 1 ? 's' : ''}{q ? ' found' : ' available'}</p></div>
-            {!!q && <button className="arcade-clear" onClick={() => setQuery('')}>Clear search</button>}
-          </div>
-          <div className="games-grid">
-            {filtered.length ? filtered.map(game => {
-              const saved = favorites.includes(game.id);
-              return (
-                <article key={game.id} className="arcade-card">
-                  <button className="arcade-card-play" aria-label={`Play ${getGameName(game)}`} onClick={() => play(game.id)}>
-                    <div className="arcade-card-art" style={getGameLogoStyle(game)}><GameLogo game={game} className="game-logo" style={getGameLogoStyle(game)} /></div>
-                    <span className="arcade-card-body">
-                      <span className="arcade-card-category">{game.category}</span>
-                      <strong>{getGameName(game)}</strong>
-                      <small>{game.description}</small>
-                      <span className="arcade-card-action">PLAY <i className="bi bi-arrow-up-right" aria-hidden="true"/></span>
-                    </span>
-                  </button>
-                  <button className={`arcade-save ${saved ? 'saved' : ''}`} aria-pressed={saved} aria-label={`${saved ? 'Remove' : 'Save'} ${getGameName(game)} ${saved ? 'from' : 'to'} favorites`} onClick={() => toggleFavorite(game.id)}><i className={saved ? 'bi bi-star-fill' : 'bi bi-star'} aria-hidden="true"/></button>
-                </article>
-              );
-            }) : (
-              <div className="arcade-empty">
-                <i className={shelf === 'favorites' ? 'bi bi-star' : shelf === 'recent' ? 'bi bi-clock-history' : 'bi bi-search'} aria-hidden="true"/>
-                <strong>{q ? 'No matching games' : shelf === 'favorites' ? 'Your favorites will appear here' : 'Your recently played games will appear here'}</strong>
-                <p>{q ? 'Try a different keyword or browse the full library.' : 'Explore the arcade and make it yours.'}</p>
-                <button className="arcade-primary" onClick={() => chooseCategory('all')}>Browse all games</button>
-              </div>
-            )}
-          </div>
-        </main>
-      </div>
-
-      <footer className="catalog-footer">
-        <div className="footer-top">
-          <p><span className="status-mark" aria-hidden="true">●</span> Play in your browser · Personal scores are stored on this device</p>
-          <p className="creator-about">Created by <strong>Sai Aman Zakirsha</strong>{' '}<a href="https://youtube.com/@amanshift?si=fesbTinHNwQ4Slp6" target="_blank" rel="noreferrer">YouTube</a>{' · '}<a href="https://github.com/AmanByte1/reaction-game" target="_blank" rel="noreferrer">GitHub</a></p>
-        </div>
-        <nav className="footer-nav" aria-label="Site pages">
-          <a className="footer-nav-btn" href="/reaction-time-test.html">Reaction Time Guide</a>
-          {Object.entries({about:'About',howtoplay:'How to Play',contact:'Contact',privacy:'Privacy Policy'}).map(([id,label]) => <button key={id} className="footer-nav-btn" onClick={() => onPageNavigate(id)}>{label}</button>)}
-        </nav>
-      </footer>
+        <footer className="v3-footer">
+          <div><strong>Reaction Arcade<span>.</span></strong><p>Hand-built by Sai Aman Zakirsha. Personal scores and favorites stay on this device.</p></div>
+          <nav aria-label="Site pages"><a href="/reaction-time-test.html">Reaction time guide</a>{Object.entries({about:'About',howtoplay:'How to Play',contact:'Contact',privacy:'Privacy Policy'}).map(([id,label])=><button key={id} onClick={()=>onPageNavigate(id)}>{label}</button>)}<a href="https://github.com/AmanByte1/reaction-game" target="_blank" rel="noreferrer">GitHub</a><a href="https://youtube.com/@amanshift?si=fesbTinHNwQ4Slp6" target="_blank" rel="noreferrer">YouTube</a></nav>
+        </footer>
+      </main>
     </div>
-  );
+  </div>;
 }
 

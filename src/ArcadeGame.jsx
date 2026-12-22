@@ -1,5 +1,52 @@
 import UniqueGames from './UniqueGames';
 
+const mechanicIcons = {
+  'core-reaction': 'bi-lightning-charge-fill',
+  'stroop': 'bi-palette-fill',
+  'number-hunt': 'bi-123',
+  'moving-target': 'bi-bullseye',
+  'stop-meter': 'bi-stopwatch-fill',
+  'go-no-go': 'bi-sign-stop-lights-fill',
+  'core-boxcatch': 'bi-box-seam-fill',
+  'road': 'bi-car-front-fill',
+  'meteor': 'bi-rocket-takeoff-fill',
+  'runner': 'bi-person-walking',
+  'treasure': 'bi-gem',
+  'snake': 'bi-bezier2',
+  'breakout': 'bi-bricks',
+  'pong': 'bi-tablet-landscape',
+  'flappy': 'bi-feather',
+  'invaders': 'bi-robot',
+  'maze': 'bi-diagram-3-fill',
+  'blocks': 'bi-stack',
+  'slider': 'bi-grid-3x3',
+  'match-three': 'bi-stars',
+  'lights-out': 'bi-lightbulb-off-fill',
+  'sudoku': 'bi-grid-3x3-gap-fill',
+  'scramble': 'bi-sort-alpha-down',
+  'merge': 'bi-plus-square-fill',
+  'mines': 'bi-exclamation-triangle-fill',
+  'pipes': 'bi-plug-fill',
+  'pairs': 'bi-suit-club-fill',
+  'math': 'bi-calculator-fill',
+  'code': 'bi-lock-fill',
+  'logic': 'bi-toggles',
+  'trivia': 'bi-question-circle-fill',
+  'sequence': 'bi-list-ol',
+  'flash-grid': 'bi-eye-fill',
+  'basketball': 'bi-dribbble',
+  'penalty': 'bi-arrow-up-right-circle-fill',
+  'golf': 'bi-flag-fill',
+  'rhythm': 'bi-soundwave',
+  'melody': 'bi-music-note-list',
+  'pitch': 'bi-music-note',
+  'split': 'bi-arrows-expand-vertical',
+  'tic': 'bi-x-square-fill',
+  'connect': 'bi-circle-square',
+  'nim': 'bi-diamond-fill',
+  'reversi': 'bi-circle-half',
+};
+
 export function getGameName(game) {
   return game.emoji ? game.label.replace(`${game.emoji} `, '') : game.label;
 }
@@ -9,6 +56,7 @@ export function getGameMark(game) {
 }
 
 export function getGameIcon(game) {
+  if (mechanicIcons[game.mechanic]) return mechanicIcons[game.mechanic];
   const iconMap = {
     reaction: 'bi-lightning-charge-fill', memory: 'bi-grid-3x3-gap-fill', color: 'bi-palette-fill', sound: 'bi-volume-up-fill',
     speed: 'bi-stopwatch-fill', visual: 'bi-eye-fill', flash: 'bi-brightness-high-fill', number: 'bi-123', light: 'bi-lightbulb-fill',

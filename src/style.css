@@ -1970,3 +1970,6 @@ body:has(.arcade-game,.multiplayer-game,.split-duel,.game-area,.info-page){backg
  .container:has(.game-area) .stat-label{font-size:.62rem}
  .container:has(.game-area) .current-stats{padding:.45rem;gap:.45rem}
 }
+
+/* Match the curated game HUD width to the play stage. */
+.arcade-game.unique-game .unique-top{width:100%;max-width:none;align-self:stretch;margin:0 0 1rem;}

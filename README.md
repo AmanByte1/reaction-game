@@ -66,3 +66,8 @@ The production files are generated in `dist/`. The GitHub Actions Pages workflow
 Created and maintained by **Sai Aman Zakirsha** ([AmanShift on YouTube](https://youtube.com/@amanshift)). Built with ❤️ using React and modern web technologies.
 
 This project is part of the Reaction Arcade collection. All rights reserved.
+
+
+## Touch-native controls
+
+Direct finger controls work inside the active playfield, with keyboard and on-screen controls available as alternatives. Swipe Snake/Maze; tap lanes or swipe Neon Road; drag to steer Meteor Dodge/Treasure Sweep or position paddles; hold and drag Space Invaders to fire and steer; tap Runner/Sky Hopper/Hoop Shot; aim and release Penalty Shootout or Mini Golf; swipe and tap Block Fall; swipe Merge 2048, Sliding Tiles and Gem Match; long-press Minefield cells to flag; tap Rhythm Rush lanes or piano pads. Individual game screens explain their controls.

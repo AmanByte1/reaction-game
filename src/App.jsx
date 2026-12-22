@@ -9,8 +9,9 @@ import PrivacyPage from './PrivacyPage';
 import ContactPage from './ContactPage';
 import HowToPlay from './HowToPlay';
 import { GAMES_LIBRARY } from './gamesLibrary';
+import StartupBoundary from './StartupBoundary';
 
-export default function App() {
+function ArcadeApp() {
   const [currentGame, setCurrentGame] = useState(() => GAMES_LIBRARY.find(g=>g.id===new URLSearchParams(window.location.search).get('game'))?.id ?? null);
   const [category, setCategory] = useState(null);
   const [page, setPage] = useState(null); // 'about' | 'privacy' | 'contact' | 'howtoplay'
@@ -18,12 +19,17 @@ export default function App() {
   useEffect(() => { window.scrollTo(0, 0); }, [currentGame, page]);
 
   const handleGameSelect = (gameId) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("game",gameId);
+    window.history.replaceState(window.history.state,"",url.href);
     setCurrentGame(gameId);
     setPage(null);
   };
 
   const handleBackToMenu = () => {
-    if (new URLSearchParams(window.location.search).has('game')) window.history.replaceState(null, '', window.location.pathname);
+    const url = new URL(window.location.href);
+    url.searchParams.delete('game');
+    window.history.replaceState(window.history.state,'',url.href);
     setCurrentGame(null);
     setCategory(null);
     setPage(null);
@@ -65,4 +71,8 @@ export default function App() {
       onPageNavigate={setPage}
     />
   );
+}
+
+export default function App() {
+  return <StartupBoundary><ArcadeApp /></StartupBoundary>;
 }

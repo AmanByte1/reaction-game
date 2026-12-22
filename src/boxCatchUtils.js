@@ -48,22 +48,28 @@ export function getAverage(times) {
 }
 
 export function loadBoxCatchBest() {
-  const saved = localStorage.getItem('boxCatchBestScore');
-  return saved ? Number(saved) : 0;
+  try {
+    const value = Number(localStorage.getItem('boxCatchBestScore') || 0);
+    return Number.isFinite(value) && value >= 0 ? value : 0;
+  } catch { return 0; }
 }
 
 export function saveBoxCatchBest(score) {
-  localStorage.setItem('boxCatchBestScore', String(score));
+  try { localStorage.setItem('boxCatchBestScore', String(score)); } catch { /* Keep the in-memory game playable. */ }
 }
 
 // Top 10 scores management
 export function loadBoxCatchTopScores() {
-  const saved = localStorage.getItem('boxCatchTopScores');
-  return saved ? JSON.parse(saved) : [];
+  try {
+    const saved = JSON.parse(localStorage.getItem('boxCatchTopScores') || 'null');
+    return Array.isArray(saved)
+      ? saved.filter(entry => entry && Number.isFinite(entry.score) && entry.score >= 0 && typeof entry.timestamp === 'string')
+      : [];
+  } catch { return []; }
 }
 
 export function saveBoxCatchTopScores(scores) {
-  localStorage.setItem('boxCatchTopScores', JSON.stringify(scores));
+  try { localStorage.setItem('boxCatchTopScores', JSON.stringify(scores)); } catch { /* Keep the in-memory game playable. */ }
 }
 
 export function addToTopScores(score) {

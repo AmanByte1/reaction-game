@@ -5,12 +5,17 @@ export function detectMobile() {
 }
 
 export function loadScores() {
-  const saved = localStorage.getItem('reactionGameScores');
-  return saved ? JSON.parse(saved) : { normal: [], pro: [] };
+  const valid = (list) => Array.isArray(list)
+    ? list.filter(entry => entry && Number.isFinite(entry.time) && entry.time >= 0 && typeof entry.date === 'string')
+    : [];
+  try {
+    const saved = JSON.parse(localStorage.getItem('reactionGameScores') || 'null');
+    return { normal: valid(saved?.normal), pro: valid(saved?.pro) };
+  } catch { return { normal: [], pro: [] }; }
 }
 
 export function saveScores(scores) {
-  localStorage.setItem('reactionGameScores', JSON.stringify(scores));
+  try { localStorage.setItem('reactionGameScores', JSON.stringify(scores)); } catch { /* Play is still available without persistent storage. */ }
 }
 
 export function getMessage(time) {

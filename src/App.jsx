@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ReactionGame from './ReactionGame';
 import BoxCatchGame from './BoxCatchGame';
 import GameCatalog from './GameCatalog';
@@ -12,9 +12,11 @@ import HowToPlay from './HowToPlay';
 import { GAMES_LIBRARY } from './gamesLibrary';
 
 export default function App() {
-  const [currentGame, setCurrentGame] = useState(null);
+  const [currentGame, setCurrentGame] = useState(() => new URLSearchParams(window.location.search).get('game') === 'reaction' ? 'reaction' : null);
   const [category, setCategory] = useState(null);
   const [page, setPage] = useState(null); // 'about' | 'privacy' | 'contact' | 'howtoplay'
+
+  useEffect(() => { window.scrollTo(0, 0); }, [currentGame, page]);
 
   const handleGameSelect = (gameId) => {
     setCurrentGame(gameId);
@@ -22,6 +24,7 @@ export default function App() {
   };
 
   const handleBackToMenu = () => {
+    if (new URLSearchParams(window.location.search).has('game')) window.history.replaceState(null, '', window.location.pathname);
     setCurrentGame(null);
     setCategory(null);
     setPage(null);

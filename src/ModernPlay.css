@@ -1,0 +1,182 @@
+/* Modern arcade UI, scoped to play routes. Canvas artwork stays untouched. */
+html body:has(.unique-game,.split-duel,.container .game-area){background:#f5f6fb;color:#181a33}
+html body :is(.unique-game.arcade-game,.split-duel,.container:has(.game-area)){--modern-ink:#181a33;--modern-purple:#6253f6;--modern-muted:#666c88;--modern-border:#e1e4ef;--modern-tint:#eeebff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--modern-ink);background:#f5f6fb}
+html body .unique-game.arcade-game{max-width:1200px;padding:1.2rem clamp(.65rem,3vw,2rem) 2rem}
+html body .unique-game.arcade-game[data-category="Reaction"]{--modern-tint:#e0f9f0;--modern-color:#168765}
+html body .unique-game.arcade-game[data-category="Action"]{--modern-tint:#ffead6;--modern-color:#b75825}
+html body .unique-game.arcade-game[data-category="Sports"]{--modern-tint:#eff8d5;--modern-color:#577a22}
+html body .unique-game.arcade-game[data-category="Brain"]{--modern-tint:#fff0d0;--modern-color:#9c6a13}
+html body .unique-game.arcade-game[data-category="Music"]{--modern-tint:#fce5f4;--modern-color:#b33b89}
+html body .unique-game.arcade-game[data-category="Multiplayer"]{--modern-tint:#dfebff;--modern-color:#2c5cb5}
+html body .unique-game.arcade-game:is([data-category="Puzzle"],[data-category="Arcade"]){--modern-color:#6253f6}
+html body .unique-game.arcade-game .unique-top,html body .split-duel .split-duel-header{max-width:1040px;margin:0 auto 1rem;background:#fff!important;border:1px solid #e1e4ef!important;border-radius:20px;box-shadow:0 8px 30px #20244908}
+html body .unique-game.arcade-game .unique-top{padding:1rem!important}
+html body :is(.unique-game,.split-duel) .arcade-back,html body .container:has(.game-area)>.back-btn{background:#f2f1fa;color:#5043ce;border:1px solid #e5e2fa;border-radius:11px;box-shadow:none}
+html body .unique-game.arcade-game .unique-title h1,html body .split-duel h1{color:#181a33;letter-spacing:-.05em}
+html body .unique-game.arcade-game .unique-title small,html body .split-duel .arcade-kicker{color:#6d718d}
+html body .unique-game.arcade-game .unique-score span{color:#666c88;background:#f5f6fb;border:1px solid #e6e7f0;min-width:66px;text-align:center}
+html body .unique-game.arcade-game .unique-score b{color:#5043ce}
+html body .unique-game.arcade-game .unique-stage{background:#fff;box-shadow:0 12px 44px #2024490a;border:1px solid #e1e4ef;border-radius:24px;max-width:1040px;padding:clamp(1rem,3vw,2rem);min-height:0;flex:0 0 auto}
+html body .unique-game.arcade-game .unique-stage::before{display:none}
+html body .unique-game.arcade-game .unique-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;max-width:none;align-items:stretch;text-align:left;gap:clamp(1.1rem,4vw,3rem);padding:0;background:none;border:0;box-shadow:none}
+.modern-cover{min-height:410px;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:22px;background:var(--modern-tint);color:var(--modern-color,#6253f6)}
+.modern-cover::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 75% 10%,#fff9,transparent 60%)}
+.cover-orbit{position:absolute;z-index:-1;width:85%;aspect-ratio:1;left:7.5%;border:1px solid currentColor;border-radius:50%;opacity:.14}
+.cover-orbit-b{width:110%;left:-5%;opacity:.08}
+.cover-badge,.cover-caption{position:absolute;left:1.3rem;right:1.3rem;font-size:.74rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.cover-badge{top:1.4rem}
+.cover-caption{bottom:1.4rem;display:flex;justify-content:space-between}
+html body .unique-game.arcade-game .modern-cover .game-play-emblem{width:clamp(112px,16vw,210px);height:auto;aspect-ratio:1;display:grid;place-items:center;margin:0;font-size:clamp(2.5rem,5vw,5rem);box-shadow:0 20px 45px #30256520;border:1px solid #fff9;border-radius:26%;transform:rotate(-7deg)}
+.modern-intro-copy{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:.9rem;padding:1rem 0}
+html body .unique-game.arcade-game .unique-tag,html body .unique-game.arcade-game .unique-result>span{display:flex;align-items:center;gap:.45rem;color:#5043ce;letter-spacing:.13em;font-size:.68rem}
+.modern-dot{display:inline-block;width:.55rem;height:.55rem;border:1px solid #76b918;background:#c7ff67;border-radius:50%}
+html body .unique-game.arcade-game .modern-intro-copy h2{font-size:clamp(2rem,5vw,3.8rem);color:#181a33;line-height:1.02;margin:0;letter-spacing:-.065em}
+html body .unique-game.arcade-game .modern-intro-copy .modern-description{margin:0;color:#535b78;font-size:1rem}
+.modern-info{display:grid;gap:.65rem;margin:.3rem 0}
+.modern-info>div{display:flex;align-items:flex-start;gap:.75rem;padding:.85rem;background:#f5f6fb;border-radius:13px;color:#393a57}
+.modern-info>div>i{font-size:1.15rem;color:#6253f6;padding:.12rem}
+.modern-info b{font-size:.76rem;letter-spacing:.02em}
+html body .unique-game.arcade-game .modern-info p{margin:.15rem 0 0;color:#666c88;font-size:.83rem;line-height:1.4}
+html body .unique-game.arcade-game .unique-primary,html body .split-duel .arcade-primary,html body .container:has(.game-area) .retry-btn{border:1px solid #6253f6!important;border-radius:13px;background:#6253f6!important;color:#fff!important;box-shadow:0 5px 13px #6253f625;min-height:48px;font-weight:800}
+html body .unique-game.arcade-game .modern-intro-copy .unique-primary{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:55px;width:100%}
+.modern-intro-copy .unique-primary i:last-child{margin-left:auto}
+.modern-intro-copy .unique-primary i:first-child{font-size:1.35rem}
+html body .unique-game.arcade-game .unique-secondary{background:#f2f1fa;color:#5043ce;border:1px solid #e5e2fa;box-shadow:none}
+html body .unique-game.arcade-game .unique-result{background:white;border:none;box-shadow:none;width:min(100%,520px);min-height:380px;justify-content:center}
+html body .unique-game.arcade-game .unique-result h2{color:#181a33;font-size:2rem}
+.modern-result-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:.7rem}
+.modern-result-stats>div{display:grid;gap:.25rem;background:#f5f6fb;border:1px solid #e1e4ef;border-radius:16px;padding:1.1rem .75rem}
+.modern-result-stats>div+div{background:#f1f9e5;border-color:#e4efce}
+html body .unique-game.arcade-game .modern-result-stats strong{color:#181a33;text-shadow:none}
+html body .unique-game.arcade-game .modern-result-stats small{color:#666c88;font-size:.64rem;font-weight:850;letter-spacing:.06em}
+html body .unique-game.arcade-game .unique-play{gap:1rem}
+html body .unique-game.arcade-game .unique-hud{background:#f5f6fb;color:#555e7c;border:1px solid #e1e4ef;border-radius:12px;box-shadow:none;font-size:.85rem;font-weight:750}
+html body .unique-game.arcade-game .unique-hud b{color:#5043ce}
+html body .unique-game.arcade-game .canvas-play canvas{border:1px solid #e1e4ef;border-radius:16px;box-shadow:0 10px 25px #20244916}
+html body .unique-game.arcade-game .unique-control{background:#f5f6fb;color:#343754;border:1px solid #e1e4ef;border-radius:13px;box-shadow:none;letter-spacing:0}
+html body .unique-game.arcade-game .unique-control:is([aria-label="fire"],[aria-label="jump"],[aria-label="rotate"]){background:#eeebff;color:#5142df;border-color:#d9d2ff}
+html body .unique-game.arcade-game .unique-control:active{background:#6253f6;color:#fff;transform:none;box-shadow:none}
+html body .unique-game.arcade-game .unique-stage p,html body .unique-game.arcade-game .unique-stage small{color:#666c88}
+html body .unique-game.arcade-game .unique-stage button:focus-visible{outline:3px solid #6253f6}
+html body .unique-game.arcade-game .choice-row button,html body .unique-game.arcade-game .unique-form input{background:#f5f6fb;color:#272945;border:1px solid #e1e4ef;border-radius:12px;box-shadow:none}
+html body .unique-game.arcade-game .choice-row button:hover{background:#eeebff;color:#5043ce;filter:none}
+html body .unique-game.arcade-game :is(.quiz-prompt,.stroop-word){text-shadow:none;letter-spacing:-.04em}
+html body .unique-game.arcade-game .quiz-prompt{color:#181a33;font-family:inherit!important}
+html body .unique-game.arcade-game .unique-form label{color:#666c88}
+html body .unique-game.arcade-game .unique-grid{background:#f0f1f7;border:1px solid #e1e4ef;box-shadow:none;padding:.65rem;gap:.45rem;border-radius:18px}
+html body .unique-game.arcade-game .unique-grid button:not(.disc):not(.reversi-cell):not(.pipe-cell),html body .unique-game.arcade-game .merge-cell{background:#fff;color:#34344f;border:1px solid #dedfee;border-radius:9px;box-shadow:none;font-weight:800}
+html body .unique-game.arcade-game .unique-grid button.solved:not(.disc):not(.reversi-cell){background:#e5f4d9;color:#38734d;border-color:#d9ebcc;opacity:1}
+html body .unique-game.arcade-game .unique-grid button.lit:not(.pipe-cell){background:#c7ff67;color:#26451c;border-color:#9bdc51;opacity:1;box-shadow:none}
+html body .unique-game.arcade-game .unique-grid button.selected{outline:2px solid #6253f6;outline-offset:-2px}
+html body .unique-game.arcade-game .unique-grid button.empty-tile{background:#e6e7f0!important;border-style:dashed!important}
+html body .unique-game.arcade-game[data-mechanic="merge"] .merge-cell{background:var(--tile,#fff)}
+html body .unique-game.arcade-game[data-mechanic="pairs"] .unique-grid button[aria-label^="Card "]:not(.selected):not(.solved){background:#6253f6;color:#fff;border-color:#6253f6}
+html body .unique-game.arcade-game[data-mechanic="match-three"] .gem-art{filter:none}
+html body .unique-game.arcade-game[data-mechanic="sudoku"] .unique-grid button.solved{background:#e6e1ff;color:#4637ad}
+html body .unique-game.arcade-game[data-mechanic="sudoku"] .sudoku-border{border-right:3px solid #9290b8!important}
+html body .unique-game.arcade-game[data-mechanic="sudoku"] .sudoku-bottom{border-bottom:3px solid #9290b8!important}
+html body .unique-game.arcade-game[data-mechanic="mines"] .unique-grid button[aria-label*="flagged"]{background:#ffefb7;color:#765112}
+html body .unique-game.arcade-game .pipe-cell{background:#fff;color:#7773ad;border-color:#dedfee;box-shadow:none}
+html body .unique-game.arcade-game .pipe-cell.lit{background:#d8f7c6;color:#36754b;box-shadow:none}
+html body .unique-game.arcade-game .letter-tiles,html body .unique-game.arcade-game .code-rows{background:#f5f6fb;border:1px solid #e1e4ef;border-radius:14px;box-shadow:none}
+html body .unique-game.arcade-game .letter-tiles span,html body .unique-game.arcade-game .code-rows>div{background:#fff;color:#343754;border:1px solid #e1e4ef;box-shadow:none}
+html body .unique-game.arcade-game .code-rows b,html body .unique-game.arcade-game .code-rows span{color:#5142df}
+html body .unique-game.arcade-game .moving-board{background:radial-gradient(circle,transparent 0 24%,#dfdffc 24.5% 25%,transparent 25.5% 39%,#e8e6fb 39.5% 40%,transparent 40.5%),#f4f3fb;border:1px solid #e1e4ef;box-shadow:none}
+html body .unique-game.arcade-game .moving-board button{background:#6253f6;color:#fff;border:3px solid #c3b8ff;box-shadow:none;font-size:1.7rem}
+html body .unique-game.arcade-game .meter-track{background:#f1f2f7;border:1px solid #e1e4ef;box-shadow:none}
+html body .unique-game.arcade-game .meter-goal{background:#c7ff67;border:0;box-shadow:none}
+html body .unique-game.arcade-game .meter-mark{background:#6253f6;box-shadow:none}
+html body .unique-game.arcade-game .signal-button{background:#eeebff;color:#5043ce;border:0;box-shadow:none;text-shadow:none}
+html body .unique-game.arcade-game .signal-button.go{background:#c7ff67;color:#26451c}
+html body .unique-game.arcade-game .signal-button.no{background:#ffdadf;color:#8f2638}
+html body .unique-game.arcade-game .signal-button.ready{background:#fff0cc;color:#8c6110}
+html body .unique-game.arcade-game .music-keys{background:#eeebff;border:1px solid #ddd7f8;box-shadow:none}
+html body .unique-game.arcade-game .music-keys button{background:#fff;color:#383751;border:1px solid #d8d4eb;box-shadow:0 3px #d4d0e5;border-radius:7px}
+html body .unique-game.arcade-game .music-keys button:is(:active,.lit){background:#d8ceff;color:#5142df;box-shadow:0 1px #a496e3}
+html body .unique-game.arcade-game .rhythm-board{background:#f3f0fa;border:1px solid #dfd9ed;box-shadow:none}
+html body .unique-game.arcade-game .rhythm-lane{background:#fff9;border-color:#e2ddef}
+html body .unique-game.arcade-game .hit-line{background:#6253f6;box-shadow:none}
+html body .unique-game.arcade-game .rhythm-lane .fall-note{background:#6253f6;border:none;box-shadow:none}
+html body .unique-game.arcade-game .rhythm-lane:nth-child(2) .fall-note{background:#22a98c}
+html body .unique-game.arcade-game .rhythm-lane:nth-child(3) .fall-note{background:#df8c2a}
+html body .unique-game.arcade-game .rhythm-lane:nth-child(4) .fall-note{background:#c34e9e}
+html body .unique-game.arcade-game[data-mechanic="tic"] .disc{background:#fff;color:#b4b5cc;border-color:#dedfee;box-shadow:none;text-shadow:none}
+html body .unique-game.arcade-game[data-mechanic="tic"] .disc.p1{color:#6253f6}
+html body .unique-game.arcade-game[data-mechanic="tic"] .disc.p2{color:#c45178}
+html body .unique-game.arcade-game[data-mechanic="connect"] .unique-grid{background:#6253f6;border:0}
+html body .unique-game.arcade-game[data-mechanic="connect"] .disc{background:#4b3cbb;border:0;box-shadow:none}
+html body .unique-game.arcade-game[data-mechanic="connect"] .disc.p1{background:#f57b8c}
+html body .unique-game.arcade-game[data-mechanic="connect"] .disc.p2{background:#ffe48e}
+html body .unique-game.arcade-game[data-mechanic="nim"] .nim-pile{background:#eeebff;border:1px solid #ddd7f8;box-shadow:none}
+html body .unique-game.arcade-game[data-mechanic="nim"] .nim-pile span{background:#6253f6;border:1px solid #5142df;box-shadow:none}
+html body .unique-game.arcade-game[data-mechanic="reversi"] .unique-grid{background:#b3e0cd}
+html body .unique-game.arcade-game[data-mechanic="reversi"] .reversi-cell{background:#76bfa7!important;border-color:#9ad4bd}
+html body .unique-game.arcade-game[data-mechanic="reversi"] .reversi-cell[aria-label$=" 1"]::after{background:#343754;box-shadow:none}
+html body .unique-game.arcade-game[data-mechanic="reversi"] .reversi-cell[aria-label$=" 2"]::after{background:#fff;box-shadow:none}
+/* Original core games: bright app-like frame; state colours remain distinct. */
+html body .container:has(.game-area){max-width:1080px}
+html body .container:has(.game-area)>header,html body .container:has(.game-area)>footer,html body .container:has(.game-area) :is(.current-stats,.stat-item,.leaderboard-section){background:#fff;color:#181a33;border:1px solid #e1e4ef;box-shadow:none}
+html body .container:has(.game-area)>header h1,html body .container:has(.game-area) .leaderboard-section h2{color:#181a33;text-shadow:none}
+html body .container:has(.game-area) :is(.mode-btn,.tab-btn,.game-select-btn,.sound-btn,.clear-btn){background:#eeebff;color:#5043ce;border:1px solid #e1ddfa;box-shadow:none;text-shadow:none}
+html body .container:has(.game-area) :is(.mode-btn.active,.tab-btn.active){background:#6253f6;color:#fff;border-color:#6253f6}
+html body .container:has(.game-area) :is(.leaderboard-rank,.stat-label,.leaderboard-date,.empty-leaderboard){color:#666c88}
+html body .container:has(.game-area) :is(.stat-value,.leaderboard-time){color:#5043ce;text-shadow:none}
+html body .container:has(.game-area) .leaderboard-item{background:#f5f6fb;border-left-color:#6253f6}
+html body .container:has(#gameArea) #gameArea,html body .container:has(.boxcatch-area) .game-area.boxcatch-area{background:#eeebff!important;border:1px solid #ded9ff!important;box-shadow:none;color:#181a33}
+html body .container:has(#gameArea) #gameArea::before,html body .boxcatch-area::before{opacity:.5!important;background:radial-gradient(circle,transparent 0 25%,#b5a8f140 25.3% 25.7%,transparent 26% 42%,#b5a8f12d 42.3% 42.7%,transparent 43%);background-size:auto}
+html body .container:has(#gameArea) #gameArea.waiting{background:#fff0cc!important;border-color:#f1d99e!important}
+html body .container:has(#gameArea) #gameArea.ready{background:#c7ff67!important;border-color:#a5e753!important}
+html body .container:has(#gameArea) #gameArea.too-early{background:#ffdadf!important;border-color:#efbcca!important}
+html body .container:has(#gameArea) #gameArea[data-state="result"]{background:#eeebff!important;border-color:#ded9ff!important}
+html body .container:has(.game-area) .screen h2,html body .container:has(.game-area) .screen p,html body .boxcatch-area .timer-setup label{color:#181a33;text-shadow:none}
+html body .container:has(.game-area) .result-time{color:#5142df;text-shadow:none}
+html body .container:has(.game-area) .result-message{color:#343754!important;text-shadow:none}
+html body #gameArea .reaction-signal,html body .container:has(.game-area) .core-game-mark{background:#6253f6;color:white;border:0;box-shadow:none;transform:none}
+html body #gameArea.waiting .reaction-signal{background:#e7af43;color:#fff}
+html body #gameArea.ready .reaction-signal{background:#397b27;color:#fff}
+html body #gameArea.too-early .reaction-signal{background:#c95168;color:#fff}
+html body .boxcatch-area .screen.active{background:#fff;border:1px solid #e1e4ef;box-shadow:none}
+html body .boxcatch-area .catch-box{background:#6253f6;border:2px solid #a79cff;box-shadow:none;border-radius:14px}
+html body .boxcatch-area .catch-box::before{border:0}
+html body .boxcatch-area .catch-box::after{background:#c7ff67;color:#32345f;border:0;text-shadow:none}
+html body .boxcatch-area :is(.timer-hint,.top-scores-panel){color:#666c88}
+html body .boxcatch-area :is(.timer-input,.view-scores-btn,.top-scores-panel){background:#f5f6fb;color:#5043ce;border:1px solid #e1e4ef}
+html body .boxcatch-controls,html body .boxcatch-controls :is(.timer-display,.difficulty-badge){background:#fff;color:#5043ce;border-color:#e1e4ef;box-shadow:none}
+html body .boxcatch-controls .stop-btn{background:#ffdadf;color:#963b4a;border:1px solid #efbcca;box-shadow:none}
+html body .split-duel .split-duel-rule{color:#5043ce;background:#eeebff}
+html body .split-duel .split-arena{border:1px solid #e1e4ef;box-shadow:0 10px 28px #20244912}
+html body .split-duel .split-player-one{background:#dfebff;color:#244f9d}
+html body .split-duel .split-player-two{background:#fce5ef;color:#a63a65}
+html body .split-duel .split-half strong{color:inherit;text-shadow:none}
+html body .split-duel .split-half span{background:#fff9;color:inherit}
+html body .split-duel .split-half::before{border:1px solid currentColor;box-shadow:none;opacity:.15}
+html body .split-duel .split-center-line{background:#fff}
+html body .split-duel .split-center-line span{background:#fff;color:#5142df;border:1px solid #ded9ff;box-shadow:none}
+html body .split-duel .split-message{background:#fff;color:#343754;border:1px solid #e1e4ef;box-shadow:none}
+html body .split-duel .split-waiting .split-center-line span{background:#fff0cc;color:#8c6110}
+html body .split-duel .split-go .split-half{background:#c7ff67;color:#26451c}
+html body .split-duel .split-go .split-center-line span{background:#397b27;color:white}
+@media(max-width:640px){
+ html body .unique-game.arcade-game{padding:.55rem .55rem 1rem}
+ html body .unique-game.arcade-game .unique-top{padding:.65rem!important;margin:0 auto .65rem;border-radius:15px}
+ html body .unique-game.arcade-game .unique-score span{min-width:33px}
+ html body .unique-game.arcade-game .unique-stage{padding:.75rem;border-radius:18px}
+ html body .unique-game.arcade-game .unique-intro{display:flex;flex-direction:column;align-items:stretch;gap:.5rem}
+ .modern-cover{min-height:180px;border-radius:15px}
+ html body .unique-game.arcade-game .modern-cover .game-play-emblem{width:100px;font-size:2.55rem}
+ .cover-orbit{width:75%;left:12.5%}.cover-orbit-b{width:100%;left:0}
+ .cover-caption,.cover-badge{font-size:.56rem;left:.9rem;right:.9rem}.cover-caption{bottom:.8rem}.cover-badge{top:.8rem}
+ .modern-intro-copy{padding:.65rem .25rem;gap:.7rem}
+ html body .unique-game.arcade-game .modern-intro-copy h2{font-size:2rem}
+ html body .unique-game.arcade-game .modern-intro-copy .modern-description{font-size:.89rem}
+ .modern-info>div{padding:.65rem}
+ html body .unique-game.arcade-game .unique-grid{padding:.4rem;gap:.27rem}
+ html body .unique-game.arcade-game .unique-control{min-height:50px}
+ html body .unique-game.arcade-game .unique-result{padding:1rem .5rem;min-height:340px}
+}
+/* Shared mark styling: no bevels/retro badge chrome on play pages. */
+html body .unique-game.arcade-game .unique-title .arcade-logo,html body .split-duel .arcade-logo{background:var(--modern-tint,#eeebff);color:var(--modern-color,#6253f6);border:1px solid #ffffff80;border-radius:12px;transform:none;box-shadow:none;display:grid;place-items:center;text-shadow:none;font-size:1.25rem}
+html body .unique-game.arcade-game .unique-title .arcade-logo::before,html body .split-duel .arcade-logo::before{display:none}
+html body .unique-game.arcade-game .modern-end .game-play-emblem{display:grid;place-items:center;width:80px;height:80px;font-size:2rem;background:var(--modern-tint);color:var(--modern-color,#6253f6);box-shadow:none;border:0;transform:none;margin:0 auto}
+html body .unique-game.arcade-game .modern-end .game-play-emblem i,html body .unique-game.arcade-game .unique-title .arcade-logo i{position:static;font-size:inherit;line-height:1;transform:none;text-shadow:none;color:inherit}
+html body .unique-game.arcade-game .modern-end .game-play-emblem .logo-fallback,html body .unique-game.arcade-game .unique-title .arcade-logo .logo-fallback{display:none}

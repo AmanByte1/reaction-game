@@ -1,4 +1,6 @@
+import './ModernPlay.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import './Controls.css';
 import { playSound } from './gameUtils';
 import {
   getAverage,
@@ -130,6 +132,7 @@ export default function BoxCatchGame({ onBack }) {
   const handleBoxHit = useCallback(
     (e) => {
       e.stopPropagation();
+      if(e.type==='pointerdown'&&(e.button!==0||!e.isPrimary))return;
       if (!runningRef.current) return;
       clearBoxTimer();
       const reactionTime = Date.now() - boxAppearRef.current;
@@ -178,6 +181,7 @@ export default function BoxCatchGame({ onBack }) {
             className="catch-box"
             style={{ top: `${boxPos.top}%`, left: `${boxPos.left}%`, width: `${BOX_SIZE}%`, height: `${BOX_SIZE}%` }}
             onPointerDown={handleBoxHit}
+            onClick={e=>{if(e.detail===0)handleBoxHit(e)}}
             aria-label="Catch the box"
           />
         )}
@@ -186,7 +190,7 @@ export default function BoxCatchGame({ onBack }) {
           {gameState === 'idle' && (
             <div className="screen active">
               <h2><span className="core-game-mark box-mark" aria-hidden="true"><i className="bi bi-box-seam-fill"/></span> Box Catch</h2>
-              <p>Click the box before it jumps away!</p>
+              <p>Tap or click the box before it jumps away!</p>
               
               <div className="timer-setup">
                 <label htmlFor="timer-input">Time Limit (seconds):</label>

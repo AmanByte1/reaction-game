@@ -1,0 +1,14 @@
+/* Direct gestures are limited to the active play surface; normal page scrolling remains available. */
+.canvas-play canvas,.swipe-board,.tile-gesture-grid,.tile-gesture-grid button,.rhythm-lane{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.canvas-play canvas:focus-visible,.rhythm-lane:focus-visible,#gameArea:focus-visible{outline:3px solid #c4ff8f;outline-offset:4px}
+.control-hint{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap}
+.control-hint i{font-size:1.15em}
+.unique-control{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.unique-game .canvas-controls .unique-control{min-width:54px;min-height:50px}
+#gameArea{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#gameArea .retry-btn,.boxcatch-area .catch-box{touch-action:manipulation}
+.unique-game .rhythm-lane{cursor:pointer}
+.rhythm-lane:active{box-shadow:inset 0 -4px #d8ff95;background-color:#d8ff9520}
+.mine-grid button{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.meter-track.meter-interactive{cursor:pointer;touch-action:manipulation}
+@media(max-width:540px){.unique-game .canvas-controls{gap:.42rem}.unique-game .canvas-controls .unique-control{min-width:56px;min-height:50px}.control-hint{font-size:.82rem;line-height:1.35}}

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { GAMES_LIBRARY, GAME_CATEGORIES, getGamesByCategory } from './gamesLibrary';
 import { GameLogo, getGameLogoStyle, getGameName } from './ArcadeGame';
+import './Brand.css';
 
 const FAVORITES = 'reaction-arcade:favorites:v1';
 const RECENT = 'reaction-arcade:recent:v1';
@@ -99,8 +100,8 @@ export default function GameCatalog({onGameSelect, category, onCategoryChange, o
   return <div className="game-catalog arcade-v3">
     <header className="v3-topbar">
       <button className="v3-brand" aria-label="Reaction Arcade home" onClick={()=>chooseCategory('all')}>
-        <span className="v3-brand-icon"><Icon name="bi-lightning-charge-fill"/></span>
-        <span>reaction<span>arcade<span className="v3-brand-period">.</span></span><small>THE BROWSER PLAYGROUND</small></span>
+        <img className="ra-brand-mark" src="/favicon.svg" width="46" height="46" alt="" aria-hidden="true"/>
+        <span className="ra-brand-wordmark">reaction<span>arcade<span className="v3-brand-period">.</span></span><small>THE BROWSER PLAYGROUND</small></span>
       </button>
       <label className="v3-search"><Icon name="bi-search"/><input ref={searchRef} type="search" aria-label="Search games" placeholder="Find your next game" value={query} onChange={e=>setQuery(e.target.value)}/>{query?<button type="button" aria-label="Clear search" onClick={()=>setQuery('')}><Icon name="bi-x-lg"/></button>:<kbd aria-hidden="true">/</kbd>}</label>
       <button type="button" className="v3-surprise" onClick={surprise}><Icon name="bi-shuffle"/> <span>Surprise me</span></button>

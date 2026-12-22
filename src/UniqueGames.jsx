@@ -39,11 +39,11 @@ export default function UniqueGames({game,onBack}){
  function reset(){scoreRef.current=0;doneRef.current=false;setDone(null);setScore(0);setStarted(true);setRun(n=>n+1)}
  const local=multiSet.has(id);
  const props={id,game,score,update,finish,key:run};
- return <main className="unique-game arcade-game">
+ return <main className="unique-game arcade-game" data-category={game.category} data-mechanic={id} data-phase={done?"complete":started?"playing":"intro"}>
   <header className="unique-top arcade-topbar"><button className="arcade-back" onClick={onBack}>← Arcade</button><div className="unique-title"><GameLogo game={game} className="arcade-logo" style={getGameLogoStyle(game)}/><div><small>{game.category} / {local?'Local multiplayer':'Solo challenge'}</small><h1>{getGameName(game)}</h1></div></div>{!local&&<div className="unique-score"><span>Score <b>{score}</b></span><span>Best <b>{best}</b></span></div>}</header>
   <section className="unique-stage">
-  {!started?<div className="unique-intro"><span className="unique-tag">READY TO PLAY</span><h2>{game.description}</h2>{OPTIONS[id]&&<><p>{OPTIONS[id][0]}</p><small>{OPTIONS[id][1]}</small></>}<p>{local?'Pass the device between players.':canvasSet.has(id)?'Use the on-screen controls or keyboard.':'Use mouse, touch or keyboard where indicated.'}</p><button className="unique-primary" onClick={reset}>Start game</button></div>:
-   done?<div className="unique-result" role="status"><span>GAME COMPLETE</span><h2>{done}</h2>{!local&&<><strong>{score} points</strong><p>Personal best: {best}</p></>}<button className="unique-primary" onClick={reset}>{local?'Rematch':'Play again'}</button><button className="unique-secondary" onClick={onBack}>Browse games</button></div>:
+  {!started?<div className="unique-intro"><GameLogo game={game} className="game-play-emblem" style={getGameLogoStyle(game)}/><span className="unique-tag">READY TO PLAY</span><h2>{game.description}</h2>{OPTIONS[id]&&<><p>{OPTIONS[id][0]}</p><small>{OPTIONS[id][1]}</small></>}<p>{local?'Pass the device between players.':canvasSet.has(id)?'Use the on-screen controls or keyboard.':'Use mouse, touch or keyboard where indicated.'}</p><button className="unique-primary" onClick={reset}>Start game</button></div>:
+   done?<div className="unique-result" role="status"><GameLogo game={game} className="game-play-emblem" style={getGameLogoStyle(game)}/><span>GAME COMPLETE</span><h2>{done}</h2>{!local&&<><strong>{score} points</strong><p>Personal best: {best}</p></>}<button className="unique-primary" onClick={reset}>{local?'Rematch':'Play again'}</button><button className="unique-secondary" onClick={onBack}>Browse games</button></div>:
    canvasSet.has(id)?<CanvasGame {...props}/>:puzzlesSet.has(id)?<PuzzleGame {...props}/>:multiSet.has(id)?<MultiplayerBoard {...props}/>:musicSet.has(id)?<MusicGame {...props}/>:<QuickGame {...props}/>}
   </section>
  </main>

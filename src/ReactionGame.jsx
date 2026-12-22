@@ -249,7 +249,7 @@ export default function ReactionGame({ onBack }) {
       )}
 
       <header>
-        <h1><span className="brand-logo" aria-hidden="true">RB</span> Reaction Battle</h1>
+        <h1><span className="core-game-mark reaction-mark" aria-hidden="true"><i className="bi bi-lightning-charge-fill"/></span> Reaction Battle</h1>
         <div className="game-select">
           <button
             type="button"
@@ -287,6 +287,7 @@ export default function ReactionGame({ onBack }) {
         <div
           className={getGameAreaClassName(gameState)}
           id="gameArea"
+          data-state={gameState}
           onClick={handleGameClick}
           onTouchStart={handleGameAreaTouchStart}
           onTouchEnd={handleGameAreaTouchEnd}
@@ -297,14 +298,16 @@ export default function ReactionGame({ onBack }) {
               id="waitingScreen"
               className={`screen${isScreenActive('waiting', gameState) ? ' active' : ''}`}
             >
-              <h2 id="waitingMessage">Wait for GREEN...</h2>
-              <p>Click to start</p>
+              <span className="reaction-signal" aria-hidden="true"><i className={gameState==="waiting"?"bi bi-hourglass-split":"bi bi-lightning-charge-fill"} /></span>
+              <h2 id="waitingMessage">{gameState==="idle"?"Start your reaction test":"Wait for green..."}</h2>
+              <p>{gameState==="idle"?"Click or tap to start":"Do not touch yet."}</p>
             </div>
 
             <div
               id="readyScreen"
               className={`screen${isScreenActive('ready', gameState) ? ' active' : ''}`}
             >
+              <span className="reaction-signal" aria-hidden="true"><i className="bi bi-lightning-charge-fill" /></span>
               <h2><span className="status-mark" aria-hidden="true">GO</span> GO!</h2>
               <p>Click as fast as you can!</p>
             </div>
@@ -313,6 +316,7 @@ export default function ReactionGame({ onBack }) {
               id="tooEarlyScreen"
               className={`screen${isScreenActive('tooEarly', gameState) ? ' active' : ''}`}
             >
+              <span className="reaction-signal" aria-hidden="true"><i className="bi bi-exclamation-lg" /></span>
               <h2><span className="status-mark status-error" aria-hidden="true">!</span> Too Early!</h2>
               <p>Wait for green next time</p>
               <RetryButton isMobile={isMobile} onRetry={resetGame}>

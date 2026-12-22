@@ -3,7 +3,6 @@ import ReactionGame from './ReactionGame';
 import BoxCatchGame from './BoxCatchGame';
 import GameCatalog from './GameCatalog';
 import ArcadeGame from './ArcadeGame';
-import MultiplayerGame from './MultiplayerGame';
 import SplitScreenDuel from './SplitScreenDuel';
 import AboutPage from './AboutPage';
 import PrivacyPage from './PrivacyPage';
@@ -12,7 +11,7 @@ import HowToPlay from './HowToPlay';
 import { GAMES_LIBRARY } from './gamesLibrary';
 
 export default function App() {
-  const [currentGame, setCurrentGame] = useState(() => new URLSearchParams(window.location.search).get('game') === 'reaction' ? 'reaction' : null);
+  const [currentGame, setCurrentGame] = useState(() => GAMES_LIBRARY.find(g=>g.id===new URLSearchParams(window.location.search).get('game'))?.id ?? null);
   const [category, setCategory] = useState(null);
   const [page, setPage] = useState(null); // 'about' | 'privacy' | 'contact' | 'howtoplay'
 
@@ -49,14 +48,11 @@ export default function App() {
   if (selectedConfig?.id === 'split-screen-duel') {
     return <SplitScreenDuel game={selectedConfig} onBack={handleBackToMenu} />;
   }
-  if (selectedConfig?.category === 'Multiplayer') {
-    return <MultiplayerGame game={selectedConfig} onBack={handleBackToMenu} />;
-  }
 
   if (currentGame && currentGame !== 'reaction' && currentGame !== 'boxcatch') {
     const gameConfig = GAMES_LIBRARY.find(g => g.id === currentGame);
     if (gameConfig) {
-      return <ArcadeGame game={gameConfig} onBack={handleBackToMenu} />;
+      return <ArcadeGame key={gameConfig.id} game={gameConfig} onBack={handleBackToMenu} />;
     }
   }
 

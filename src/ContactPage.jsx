@@ -1,3 +1,4 @@
+import {ThemeToggle} from './Theme';
 import { useState } from 'react';
 
 export default function ContactPage({ onBack }) {
@@ -21,7 +22,7 @@ export default function ContactPage({ onBack }) {
 
   return (
     <div className="info-page">
-      <button className="back-btn" onClick={onBack}>← Back to Games</button>
+      <div className="info-nav"><button className="back-btn" onClick={onBack}>← Back to Games</button><ThemeToggle/></div>
 
       <article className="info-content">
         <h1>Contact Us</h1>

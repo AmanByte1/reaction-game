@@ -1,3 +1,4 @@
+import {ThemeToggle} from './Theme';
 import './ModernPlay.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import './Controls.css';
@@ -169,7 +170,7 @@ export default function BoxCatchGame({ onBack }) {
       
       <header>
         <h1><span className="core-game-mark box-mark" aria-hidden="true"><i className="bi bi-box-seam-fill"/></span> Box Catch</h1>
-      </header>
+      <ThemeToggle/></header>
 
       <div
         className={`game-area boxcatch-area${gameState === 'running' ? ' running' : ''}`}

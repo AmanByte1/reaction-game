@@ -10,6 +10,7 @@ import ContactPage from './ContactPage';
 import HowToPlay from './HowToPlay';
 import { GAMES_LIBRARY } from './gamesLibrary';
 import StartupBoundary from './StartupBoundary';
+import {ThemeProvider} from './Theme';
 
 function ArcadeApp() {
   const [currentGame, setCurrentGame] = useState(() => GAMES_LIBRARY.find(g=>g.id===new URLSearchParams(window.location.search).get('game'))?.id ?? null);
@@ -74,5 +75,5 @@ function ArcadeApp() {
 }
 
 export default function App() {
-  return <StartupBoundary><ArcadeApp /></StartupBoundary>;
+  return <ThemeProvider><StartupBoundary><ArcadeApp /></StartupBoundary></ThemeProvider>;
 }

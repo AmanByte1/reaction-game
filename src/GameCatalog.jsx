@@ -1,3 +1,4 @@
+import {ThemeToggle} from './Theme';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { GAMES_LIBRARY, GAME_CATEGORIES, getGamesByCategory } from './gamesLibrary';
 import { GameLogo, getGameLogoStyle, getGameName } from './ArcadeGame';
@@ -104,7 +105,7 @@ export default function GameCatalog({onGameSelect, category, onCategoryChange, o
         <span className="ra-brand-wordmark">reaction<span>arcade<span className="v3-brand-period">.</span></span><small>THE BROWSER PLAYGROUND</small></span>
       </button>
       <label className="v3-search"><Icon name="bi-search"/><input ref={searchRef} type="search" aria-label="Search games" placeholder="Find your next game" value={query} onChange={e=>setQuery(e.target.value)}/>{query?<button type="button" aria-label="Clear search" onClick={()=>setQuery('')}><Icon name="bi-x-lg"/></button>:<kbd aria-hidden="true">/</kbd>}</label>
-      <button type="button" className="v3-surprise" onClick={surprise}><Icon name="bi-shuffle"/> <span>Surprise me</span></button>
+      <div className="v3-header-actions"><ThemeToggle/><button type="button" className="v3-surprise" onClick={surprise}><Icon name="bi-shuffle"/> <span>Surprise me</span></button></div>
     </header>
     <div className="v3-shell">
       <aside className="v3-sidebar">

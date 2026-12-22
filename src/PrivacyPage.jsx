@@ -1,7 +1,8 @@
+import {ThemeToggle} from './Theme';
 export default function PrivacyPage({ onBack }) {
   return (
     <div className="info-page">
-      <button className="back-btn" onClick={onBack}>← Back to Games</button>
+      <div className="info-nav"><button className="back-btn" onClick={onBack}>← Back to Games</button><ThemeToggle/></div>
 
       <article className="info-content">
         <h1>Privacy Policy</h1>

@@ -1,10 +1,11 @@
+import {ThemeToggle} from './Theme';
 import { GAMES_LIBRARY, GAME_CATEGORIES } from './gamesLibrary';
 import { getGameName } from './ArcadeGame';
 
 export default function AboutPage({onBack}){
   const categories=GAME_CATEGORIES.filter(c=>c.id!=='all'&&c.count>0);
   return <div className="info-page">
-    <button className="back-btn" onClick={onBack}>← Back to Games</button>
+    <div className="info-nav"><button className="back-btn" onClick={onBack}>← Back to Games</button><ThemeToggle/></div>
     <article className="info-content">
       <h1>About Reaction Arcade</h1>
       <p className="info-lead">A hand-built browser playground with {GAMES_LIBRARY.length} free games across {categories.length} categories. Explore different rules, test your skills and play without installing anything or creating an account.</p>

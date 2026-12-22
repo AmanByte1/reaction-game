@@ -1,0 +1,7 @@
+/* Reaction Arcade's custom kinetic R/play monogram. This stylesheet only changes the identity lockup. */
+.v3-brand .ra-brand-mark{display:block;width:46px;height:46px;flex:0 0 46px;border-radius:12px;object-fit:contain;box-shadow:0 4px 0 #3428b3;transform:none}
+.v3-brand .ra-brand-wordmark{display:block;white-space:nowrap;letter-spacing:-.064em;font-weight:900}
+.v3-brand .ra-brand-wordmark>span{font-weight:900}
+.v3-brand .ra-brand-wordmark small{letter-spacing:.145em}
+@media(max-width:760px){.v3-brand .ra-brand-mark{width:42px;height:42px;flex-basis:42px;border-radius:11px}}
+@media(max-width:370px){.v3-brand .ra-brand-mark{width:38px;height:38px;flex-basis:38px}.v3-brand .ra-brand-wordmark{font-size:1.08rem}.v3-brand .ra-brand-wordmark small{font-size:.46rem;letter-spacing:.085em}}

@@ -51,7 +51,18 @@
       }
     }
     </script>
+    <script>
+      try { const t=localStorage.getItem('reaction-arcade:theme:v1'); document.documentElement.dataset.theme=t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); } catch { document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }
+    </script>
     <style>
+      html[data-theme="dark"]{color-scheme:dark;background:#141426}
+      html[data-theme="dark"] .ra-boot-screen{background:#141426;color:#eeedf9}
+      html[data-theme="dark"] .ra-boot-card{background:#202137;border-color:#383954}
+      html[data-theme="dark"] .ra-boot-title{color:#eeedf9}
+      html[data-theme="dark"] .ra-boot-message{color:#b7bad0}
+      html[data-theme="dark"] .ra-boot-brand,html[data-theme="dark"] .ra-boot-actions a:not(.ra-boot-button){color:#b1a5ff}
+      html[data-theme="dark"] .ra-boot-button-secondary{background:#2d2d49;color:#d1c8ff;border-color:#55527b}
+
       /* Independent of the app bundle: this remains readable if JS/CSS assets are unavailable. */
       .ra-boot-screen{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:1rem;box-sizing:border-box;background:#f4f5fb;color:#252447;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
       .ra-boot-card{width:min(100%,425px);padding:clamp(1.3rem,5vw,2.2rem);border:1px solid #dfdef2;border-radius:22px;background:#fff;box-shadow:0 16px 50px #2c286214;box-sizing:border-box}

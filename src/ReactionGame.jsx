@@ -1,3 +1,4 @@
+import {ThemeToggle} from './Theme';
 import './ModernPlay.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import './Controls.css';
@@ -200,7 +201,7 @@ export default function ReactionGame({ onBack }) {
             Reaction Game
           </button>
         </div>
-      </header>
+      <ThemeToggle/></header>
 
       <div className="mode-toggle reaction-modes">
         <button

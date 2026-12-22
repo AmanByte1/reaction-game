@@ -1,3 +1,4 @@
+import {ThemeToggle} from './Theme';
 import {useState,useEffect,useRef,useMemo,useCallback} from 'react';
 import {GameLogo,getGameName,getGameLogoStyle} from './ArcadeGame';
 import './UniqueGames.css';
@@ -66,7 +67,7 @@ export default function UniqueGames({game,onBack}){
  const local=multiSet.has(id);
  const props={id,game,score,update,finish,key:run};
  return <main className="unique-game arcade-game" data-category={game.category} data-mechanic={id} data-phase={done?"complete":started?"playing":"intro"}>
-  <header className="unique-top arcade-topbar"><button className="arcade-back" onClick={onBack}>← Arcade</button><div className="unique-title"><GameLogo game={game} className="arcade-logo" style={getGameLogoStyle(game)}/><div><small>{game.category} / {local?'Local multiplayer':'Solo challenge'}</small><h1>{getGameName(game)}</h1></div></div>{!local&&<div className="unique-score"><span>Score <b>{score}</b></span><span>Best <b>{best}</b></span></div>}</header>
+  <header className="unique-top arcade-topbar"><button className="arcade-back" onClick={onBack}>← Arcade</button><div className="unique-title"><GameLogo game={game} className="arcade-logo" style={getGameLogoStyle(game)}/><div><small>{game.category} / {local?'Local multiplayer':'Solo challenge'}</small><h1>{getGameName(game)}</h1></div></div>{!local&&<div className="unique-score"><span>Score <b>{score}</b></span><span>Best <b>{best}</b></span></div>}<ThemeToggle/></header>
   <section className="unique-stage">
   {!started?<div className="unique-intro modern-start">
    <div className="modern-cover" aria-hidden="true"><div className="cover-orbit cover-orbit-a"/><div className="cover-orbit cover-orbit-b"/><span className="cover-badge">{game.category}</span><GameLogo game={game} className="game-play-emblem" style={getGameLogoStyle(game)}/><span className="cover-caption">REACTION ARCADE <i className="bi bi-arrow-up-right"/></span></div>

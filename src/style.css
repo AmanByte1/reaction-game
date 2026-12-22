@@ -1781,3 +1781,10 @@ ol.info-list li::before {
 }
 @media(prefers-reduced-motion:reduce){.arcade-refresh *, .arcade-refresh *::before,.arcade-refresh *::after{animation:none!important;transition:none!important;}}
 
+
+/* The catalog is a document-length shelf, not the legacy fixed-height game view. */
+.arcade-refresh {height:auto;min-height:100vh;}
+.arcade-refresh .catalog-container {flex:1 0 auto;}
+.arcade-refresh .games-main {height:auto;min-height:0;}
+.arcade-refresh .games-grid {flex:0 0 auto;height:auto;min-height:0;}
+.arcade-refresh .catalog-footer {flex-shrink:0;}

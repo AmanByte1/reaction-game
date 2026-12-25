@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="logo-title">
+<title id="logo-title">Reaction Arcade</title>
+<rect x="2" y="2" width="92" height="92" rx="23" fill="#6253f6"/>
+<path fill="#d8ff95" fill-rule="evenodd" d="M25 18H52C67 18 77 28 77 42C77 53 71 60 60 64L78 79H57L39 63H35L31 79H14L25 18ZM43 32L39 51L59 41.5L43 32Z"/>
+</svg>

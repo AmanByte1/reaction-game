@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "generations": [
+    {
+      "id": "68a1b79d2af1159258bd11744e5eb2a6b9fd5752cd740463166fda942029d260",
+      "createdAt": "2026-12-25T16:01:47.753Z",
+      "files": [
+        "assets/bootstrap-icons-BeopsB42.woff",
+        "assets/bootstrap-icons-mSm7cUeB.woff2",
+        "assets/index-CYnBXoq2.js",
+        "assets/index-mWsxE3Xr.css"
+      ]
+    },
+    {
+      "id": "a9251a8bbe1bf7f79695c8542645a3ff671b6e59eb35f1e45c9082abdfcd5c5b",
+      "createdAt": "2026-12-25T16:01:06.373Z",
+      "files": [
+        "assets/bootstrap-icons-BeopsB42.woff",
+        "assets/bootstrap-icons-mSm7cUeB.woff2",
+        "assets/index-_d6D25qJ.js",
+        "assets/index-mWsxE3Xr.css"
+      ]
+    },
+    {
+      "id": "bcc6e5c4ab7b0fcd98230e551e2a42d15feee86e403f8df5c54bfe78d5767760",
+      "createdAt": "2026-12-22T13:24:42.326Z",
+      "files": [
+        "assets/bootstrap-icons-BeopsB42.woff",
+        "assets/bootstrap-icons-mSm7cUeB.woff2",
+        "assets/index-_d6D25qJ.js",
+        "assets/index-mWsxE3Xr.css"
+      ]
+    },
+    {
+      "id": "e1c9ccfb835cf4c3c4836918565f7e3cbff8186f5a4e3834236ff65fb65fc2a2",
+      "createdAt": "2026-12-22T13:06:52.436Z",
+      "files": [
+        "assets/bootstrap-icons-BeopsB42.woff",
+        "assets/bootstrap-icons-mSm7cUeB.woff2",
+        "assets/index-BoRkaaLT.css",
+        "assets/index-CnIERpYp.js"
+      ]
+    },
+    {
+      "id": "fa74d905e1fa4438f54c06c2a171313aafb598ee7026358bd6aaf275b28329ee",
+      "createdAt": "2026-12-22T13:06:52.436Z",
+      "files": [
+        "assets/bootstrap-icons-BeopsB42.woff",
+        "assets/bootstrap-icons-mSm7cUeB.woff2",
+        "assets/index-BOX5SuVo.js",
+        "assets/index-Do5nd5BF.css"
+      ]
+    }
+  ]
+}

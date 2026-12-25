@@ -124,7 +124,7 @@ export default function GameCatalog({onGameSelect, category, onCategoryChange, o
       <main className="v3-main" id="game-list">
         {isHome&&<section className="v3-hero-row" aria-label="Featured games">
           <article className="v3-hero">
-            <div className="v3-hero-copy"><span className="v3-eyebrow"><span/> FEATURED • ORIGINAL</span><h1>Small games.<br/><em>Big reflexes.</em></h1><p>Test your speed, challenge your brain and beat your personal best. Every millisecond counts.</p><button className="v3-hero-button" onClick={()=>play(featured.id)}><Icon name="bi-play-fill"/> Play Reaction Battle <Icon name="bi-arrow-up-right" className="bi bi-arrow-up-right"/></button></div>
+            <div className="v3-hero-copy"><span className="v3-eyebrow"><span/> FEATURED • ORIGINAL</span><h1>Reaction Arcade.<br/><em>Big reflexes.</em></h1><p>Play {GAMES_LIBRARY.length} free reaction games, puzzles and arcade classics. Test your reaction time and beat your personal best, right in your browser.</p><button className="v3-hero-button" onClick={()=>play(featured.id)}><Icon name="bi-play-fill"/> Play Reaction Battle <Icon name="bi-arrow-up-right" className="bi bi-arrow-up-right"/></button></div>
             <HeroArt/>
             <div className="v3-hero-index">001 / PLAY</div>
           </article>
@@ -156,6 +156,9 @@ export default function GameCatalog({onGameSelect, category, onCategoryChange, o
             }):<div className="v3-empty"><Icon name={q?'bi-search':shelf==='favorites'?'bi-star':'bi-clock-history'}/><h3>{q?'Nothing matched that search.':shelf==='favorites'?'Save games you love.':'Your next adventure awaits.'}</h3><p>{q?'Try another keyword or discover the full collection.':'Play and explore the arcade to build your personal collection.'}</p><button className="v3-surprise" onClick={()=>chooseCategory('all')}>Browse all games</button></div>}
           </div>
         </section>
+        {isHome&&<section className="v3-library" aria-labelledby="arcade-about-heading">
+          <div className="v3-library-heading"><div><span className="v3-section-label">PLAY FREE ONLINE</span><h2 id="arcade-about-heading">Find your next reaction game<span>.</span></h2><p>Reaction Arcade by AmanShift is a collection of {GAMES_LIBRARY.length} mini games for mobile and desktop. Try Reaction Battle to measure your visual reaction time in milliseconds, Box Catch to tap targets before they disappear, or Go / No-Go to practise quick decisions. Explore puzzles, memory, sports, arcade and local two-player games for different kinds of challenges.</p><p>Games run in your browser: no app installation or account is required. Personal scores and favorites are saved on your device. For a step-by-step explanation and fair comparison tips, read the <a href="/reaction-time-test.html">free reaction time test guide</a>.</p></div></div>
+        </section>}
         <footer className="v3-footer">
           <div><strong>Reaction Arcade<span>.</span></strong><p>Hand-built by Sai Aman Zakirsha. Personal scores and favorites stay on this device.</p></div>
           <nav aria-label="Site pages"><a href="/reaction-time-test.html">Reaction time guide</a>{Object.entries({about:'About',howtoplay:'How to Play',contact:'Contact',privacy:'Privacy Policy'}).map(([id,label])=><button key={id} onClick={()=>onPageNavigate(id)}>{label}</button>)}<a href="https://github.com/AmanByte1/reaction-game" target="_blank" rel="noreferrer">GitHub</a><a href="https://youtube.com/@amanshift?si=fesbTinHNwQ4Slp6" target="_blank" rel="noreferrer">YouTube</a></nav>
